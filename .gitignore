@@ -1,0 +1,13 @@
+# ESP-IDF build & tool artifacts (keep out of the 15 GB-month storage quota)
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+.espressif/
+.opencode-data/
+
+# OpenCode local state / secrets
+.env
+*.db
+*.db-shm
+*.db-wal

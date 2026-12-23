@@ -1,0 +1,36 @@
+{
+  "name": "ESP-IDF + OpenCode (Free-tier Codespaces)",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "idf.showOnboardingOnInit": false,
+        "extensions.ignoreRecommendations": true,
+        "idfWeb.flashBaudRate": 460800
+      },
+      "extensions": [
+        "espressif.esp-idf-extension",
+        "espressif.esp-idf-web"
+      ]
+    }
+  },
+  "forwardPorts": [49374],
+  "portsAttributes": {
+    "49374": {
+      "label": "OpenCode Web UI",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "remoteEnv": {
+    "IDF_TARGET": "esp32s3",
+    "IDF_VERSION": "v5.4.2",
+    "EIM_SKIP_REGISTRY_SYNC": "1",
+    "OPENCODE_DB": "${containerWorkspaceFolder}/.opencode-data/opencode.db"
+  }
+}
